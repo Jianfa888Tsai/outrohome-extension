@@ -1,0 +1,92 @@
+<!--
+  OutroHome for YouTube™ — Toolbar Popup UI
+  Maintainer: OutroHome Contributors
+  License: MIT
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OutroHome</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="outrohome-popup" id="outrohome-root">
+    <header class="outrohome-header">
+      <div class="outrohome-brand">
+        <img src="../icons/icon32.png" width="28" height="28" alt="OutroHome icon" class="outrohome-logo">
+        <div>
+          <h1 class="outrohome-title">OutroHome</h1>
+          <p class="outrohome-subtitle">Auto Home Redirect for YouTube™</p>
+        </div>
+      </div>
+      <label class="outrohome-switch">
+        <input type="checkbox" id="enabled" role="switch" aria-label="Enable OutroHome">
+        <span class="outrohome-slider"></span>
+      </label>
+    </header>
+
+    <section class="outrohome-controls" id="outrohome-controls">
+      <div class="outrohome-field">
+        <label for="delaySeconds" class="outrohome-label">Countdown before redirect</label>
+        <select id="delaySeconds" class="outrohome-select">
+          <option value="0">0s (Instant after ad check)</option>
+          <option value="2">2s</option>
+          <option value="3">3s (Default)</option>
+          <option value="5">5s</option>
+          <option value="10">10s</option>
+        </select>
+      </div>
+
+      <div class="outrohome-section-title">Safety Guards</div>
+
+      <label class="outrohome-toggle-row">
+        <span class="outrohome-toggle-text">Pause in playlists &amp; queues</span>
+        <span class="outrohome-switch outrohome-switch-sm">
+          <input type="checkbox" id="pauseInPlaylist" role="switch">
+          <span class="outrohome-slider"></span>
+        </span>
+      </label>
+
+      <label class="outrohome-toggle-row">
+        <span class="outrohome-toggle-text">Pause when YouTube Autoplay is ON</span>
+        <span class="outrohome-switch outrohome-switch-sm">
+          <input type="checkbox" id="pauseWhenAutoplayOn" role="switch">
+          <span class="outrohome-slider"></span>
+        </span>
+      </label>
+
+      <label class="outrohome-toggle-row">
+        <span class="outrohome-toggle-text">Pause while typing comments or search</span>
+        <span class="outrohome-switch outrohome-switch-sm">
+          <input type="checkbox" id="pauseWhileTyping" role="switch">
+          <span class="outrohome-slider"></span>
+        </span>
+      </label>
+
+      <label class="outrohome-toggle-row">
+        <span class="outrohome-toggle-text">Pause when scrolled below player</span>
+        <span class="outrohome-switch outrohome-switch-sm">
+          <input type="checkbox" id="pauseWhenScrolledDown" role="switch">
+          <span class="outrohome-slider"></span>
+        </span>
+      </label>
+
+      <p class="outrohome-assurance">
+        Ad protection and Back-button loop guard are always active. Zero browsing data is collected.
+      </p>
+    </section>
+
+    <footer class="outrohome-footer">
+      <p class="outrohome-dev">Maintainer: OutroHome Contributors</p>
+      <p class="outrohome-legal">
+        Independent utility · Not affiliated with Alphabet Inc., Google LLC, YouTube™, YouTube Studio™, Gemini™, Google AdSense™, Google Ads™, or Blogger™.
+      </p>
+    </footer>
+  </main>
+
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

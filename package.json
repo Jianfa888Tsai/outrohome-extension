@@ -1,0 +1,14 @@
+{
+  "name": "outrohome-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OutroHome for YouTube™ — local test and packaging workspace (excluded from release archive).",
+  "author": "OutroHome Contributors",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/guard-logic.test.js",
+    "icons": "python3 scripts/generate_icons.py",
+    "store-assets": "python3 scripts/generate_store_assets.py",
+    "package": "python3 scripts/package.py"
+  }
+}

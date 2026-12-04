@@ -1,0 +1,27 @@
+# Release build artifacts (attach to GitHub Releases; never commit to Git)
+/dist/
+*.zip
+*.crx
+*.pem
+
+# Dependencies & virtual environments
+/node_modules/
+/.venv/
+/venv/
+
+# OS, editor & log junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.log
+.idea/
+.vscode/
+
+# Secrets & local environment files
+.env
+.env.*
+*.key
+*.p12
+*.pfx
+client_secret*.json

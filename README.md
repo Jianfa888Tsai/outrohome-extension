@@ -65,9 +65,12 @@ python3 scripts/package.py
 
 # (macOS only) Regenerate 24-bit RGB Chrome Web Store graphics outside the release archive
 python3 scripts/generate_store_assets.py
+# Enable local pre-push branch protection and verify-and-audit hook
+git config core.hooksPath scripts/git-hooks
+git config branch.main.mergeOptions "--ff-only"
 ```
 
-Automated GitHub Actions CI (`.github/workflows/ci.yml`) runs icon determinism, JavaScript syntax verification, Node unit tests, and `scripts/package.py` on every push to `main`, tag (`v*`), and pull request.
+Automated GitHub Actions CI (`.github/workflows/ci.yml`) pins actions to immutable commit SHAs monitored weekly by Dependabot (`.github/dependabot.yml`) with least-privilege `contents: read` permissions and runs icon determinism, JavaScript syntax verification, Node unit tests, and `scripts/package.py` on every push to `main`, tag (`v*`), and pull request. Vulnerability reporting and security architecture details are documented in [SECURITY.md](SECURITY.md). Because GitHub restricts server-side branch-protection rulesets on private repositories to paid plans, local enforcement via `scripts/git-hooks/pre-push` protects `main` and release tags from accidental force-pushes or deletions while keeping the repository private and free (`$0.00`).
 
 ---
 

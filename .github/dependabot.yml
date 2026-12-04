@@ -1,0 +1,11 @@
+# OutroHome for YouTube™ — Dependabot Configuration
+# Maintainer: OutroHome Contributors
+# License: MIT
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

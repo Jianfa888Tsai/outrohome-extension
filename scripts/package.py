@@ -93,7 +93,9 @@ RUNTIME_FILES = (
 ATTRIBUTION_REQUIRED_FILES = (
     "LICENSE",
     "README.md",
+    "SECURITY.md",
     "package.json",
+    ".github/dependabot.yml",
     ".github/workflows/ci.yml",
     "src/defaults.js",
     "src/guard-logic.js",
@@ -109,6 +111,7 @@ ATTRIBUTION_REQUIRED_FILES = (
     "scripts/generate_store_assets.py",
     "scripts/render_store_assets.swift",
     "scripts/package.py",
+    "scripts/git-hooks/pre-push",
     "tests/guard-logic.test.js",
 )
 

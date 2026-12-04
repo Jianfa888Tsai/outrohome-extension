@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""
+OutroHome for YouTube™ — Local Pre-Push Branch Protection & Audit Hook
+Maintainer: OutroHome Contributors
+License: MIT
+
+Blocks accidental force-pushes or deletions on main and release tags, and runs
+the full verify-and-audit suite before allowing commits to leave the workstation.
+Enable locally with:
+    git config core.hooksPath scripts/git-hooks
+"""
+
+from __future__ import annotations
+
+import os
+import pathlib
+import subprocess
+import sys
+
+ZERO_OID = "0" * 40
+
+
+def run_step(cmd: list[str], cwd: pathlib.Path, label: str) -> bool:
+    print(f"[pre-push] {label}...")
+    proc = subprocess.run(cmd, cwd=str(cwd), check=False)
+    if proc.returncode != 0:
+        print(f"[pre-push] FAILED: {label} (exit {proc.returncode})", file=sys.stderr)
+        return False
+    return True
+
+
+def is_fast_forward(cwd: pathlib.Path, remote_oid: str, local_oid: str) -> bool:
+    proc = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", remote_oid, local_oid],
+        cwd=str(cwd),
+        capture_output=True,
+        check=False,
+    )
+    return proc.returncode == 0
+
+
+def main() -> int:
+    root = pathlib.Path(__file__).resolve().parent.parent.parent
+    allow_force = os.environ.get("OUTROHOME_ALLOW_FORCE_PUSH") == "1"
+
+    updates: list[tuple[str, str, str, str]] = []
+    for raw_line in sys.stdin:
+        line = raw_line.strip()
+        if not line:
+            continue
+        parts = line.split()
+        if len(parts) == 4:
+            updates.append((parts[0], parts[1], parts[2], parts[3]))
+
+    has_non_delete_push = False
+    for local_ref, local_oid, remote_ref, remote_oid in updates:
+        if local_oid == ZERO_OID:
+            if not allow_force and (remote_ref == "refs/heads/main" or remote_ref.startswith("refs/tags/")):
+                print(
+                    f"[pre-push] BLOCKED: Refusing to delete protected ref '{remote_ref}'. "
+                    "Set OUTROHOME_ALLOW_FORCE_PUSH=1 only when explicitly intended.",
+                    file=sys.stderr,
+                )
+                return 1
+            continue
+
+        has_non_delete_push = True
+
+        if remote_oid != ZERO_OID:
+            if not allow_force and remote_ref.startswith("refs/tags/"):
+                print(
+                    f"[pre-push] BLOCKED: Refusing to overwrite existing release tag '{remote_ref}'. "
+                    "Set OUTROHOME_ALLOW_FORCE_PUSH=1 only when explicitly intended.",
+                    file=sys.stderr,
+                )
+                return 1
+
+            if not allow_force and remote_ref == "refs/heads/main" and not is_fast_forward(root, remote_oid, local_oid):
+                print(
+                    "[pre-push] BLOCKED: Non-fast-forward (force) push to 'refs/heads/main' rejected. "
+                    "Set OUTROHOME_ALLOW_FORCE_PUSH=1 only when explicitly intended.",
+                    file=sys.stderr,
+                )
+                return 1
+
+    if has_non_delete_push:
+        checks = (
+            ("Verify deterministic PNG icons", [sys.executable, "scripts/generate_icons.py"]),
+            ("Verify icons/ working tree unchanged", ["git", "diff", "--exit-code", "icons/"]),
+            (
+                "Check JavaScript syntax",
+                ["node", "--check", "src/defaults.js", "src/guard-logic.js", "src/content.js", "src/popup.js"],
+            ),
+            ("Run unit tests", ["node", "--test", "tests/guard-logic.test.js"]),
+            ("Run Zero-PII, manifest, CSP, and Git-history audit", [sys.executable, "scripts/package.py"]),
+        )
+        for label, cmd in checks:
+            if not run_step(cmd, root, label):
+                return 1
+
+    print("[pre-push] All branch-protection and verify-and-audit checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

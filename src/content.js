@@ -24,6 +24,7 @@
     hasPlaylistParam,
     isAdClassActive,
     shouldArmPlayback,
+    isAutoplayToggleOn,
     isUserTypingElement,
     isScrolledBelowPlayer,
     computeCountdownMs,
@@ -124,10 +125,10 @@
 
   function isAutoplayEnabled(player) {
     const scope = player || document;
-    const toggle = scope.querySelector(
+    const toggles = scope.querySelectorAll(
       '.ytp-autonav-toggle-button, button[data-tooltip-target-id="ytp-autonav-toggle-button"]'
     );
-    if (toggle && toggle.getAttribute('aria-checked') === 'true') {
+    if (isAutoplayToggleOn(toggles)) {
       return true;
     }
     const endscreenOverlay = scope.querySelector('.ytp-autonav-endscreen-countdown-overlay');
@@ -398,7 +399,8 @@
       if (
         isAdActive(current.player) ||
         isPictureInPictureActive(current.video) ||
-        isDialogOrConsentOpen()
+        isDialogOrConsentOpen() ||
+        (settings.pauseWhenAutoplayOn && isAutoplayEnabled(current.player))
       ) {
         cancelCountdown();
         return;

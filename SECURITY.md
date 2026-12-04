@@ -1,7 +1,7 @@
 # Security Policy — OutroHome for YouTube™
 
 **Maintainer:** OutroHome Contributors  
-**Last Reviewed:** 4 December 2026
+**Last Reviewed:** 5 December 2026
 
 ---
 

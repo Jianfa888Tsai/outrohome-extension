@@ -1,11 +1,11 @@
 # Chrome Web Store Listing & Privacy Practices Copy
 
 **Maintainer:** OutroHome Contributors  
-**Package Version:** `0.1.0`  
+**Package Version:** `0.1.1`  
 **Chrome Web Store URL:** `[CHROME_WEB_STORE_URL]` *(entered in Chrome Web Store Developer Dashboard)*  
 **Privacy Policy URL:** `[PRIVACY_POLICY_URL]` *(entered in Chrome Web Store Developer Dashboard)*  
 **Publisher Support Contact:** `[SUPPORT_EMAIL]` *(configured in Chrome Web Store Developer Dashboard)*  
-**Last Verified:** 4 December 2026
+**Last Verified:** 5 December 2026
 
 > **Repository Zero-PII Policy:** Personal publisher details, private Developer Console UUIDs, and account-specific URLs are intentionally omitted from this Git repository and maintained solely inside the Chrome Web Store Developer Dashboard.
 

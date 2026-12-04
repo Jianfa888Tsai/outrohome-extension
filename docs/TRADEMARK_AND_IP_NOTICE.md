@@ -2,7 +2,7 @@
 
 **Extension:** OutroHome for YouTube™  
 **Maintainer & Copyright Holder:** OutroHome Contributors  
-**Last Reviewed:** 4 December 2026
+**Last Reviewed:** 5 December 2026
 
 ---
 

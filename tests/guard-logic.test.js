@@ -21,6 +21,7 @@ const {
   isAdClassActive,
   isVideoNaturallyEnded,
   shouldArmPlayback,
+  isAutoplayToggleOn,
   isUserTypingElement,
   isScrolledBelowPlayer,
   computeCountdownMs,
@@ -260,6 +261,28 @@ test('isVideoNaturallyEnded validates duration, tolerance, loop, and live state'
     }),
     false
   );
+});
+
+test('isAutoplayToggleOn handles live YouTube nested button/div DOM order and fallbacks', () => {
+  // Live YouTube nests <div class="ytp-autonav-toggle-button" aria-checked="true">
+  // inside <button data-tooltip-target-id="ytp-autonav-toggle-button"> (aria-checked=null).
+  assert.equal(
+    isAutoplayToggleOn([
+      { getAttribute: () => null },
+      { getAttribute: (k) => (k === 'aria-checked' ? 'true' : null) }
+    ]),
+    true
+  );
+  assert.equal(
+    isAutoplayToggleOn([
+      { getAttribute: () => null },
+      { getAttribute: () => 'false' }
+    ]),
+    false
+  );
+  assert.equal(isAutoplayToggleOn([{ getAttribute: () => 'true' }]), true);
+  assert.equal(isAutoplayToggleOn([]), false);
+  assert.equal(isAutoplayToggleOn(null), false);
 });
 
 test('isUserTypingElement identifies inputs, textareas, contenteditable, and textbox roles', () => {

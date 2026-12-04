@@ -100,6 +100,25 @@
     return duration > 1.5 ? duration - currentTime > 0.5 : currentTime < duration;
   }
 
+  function isAutoplayToggleOn(toggleNodes) {
+    if (!toggleNodes || typeof toggleNodes[Symbol.iterator] !== 'function') {
+      return false;
+    }
+    for (const node of toggleNodes) {
+      if (!node || typeof node !== 'object') {
+        continue;
+      }
+      const ariaChecked =
+        typeof node.getAttribute === 'function'
+          ? node.getAttribute('aria-checked')
+          : node.ariaChecked;
+      if (ariaChecked === 'true' || ariaChecked === true) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   function isUserTypingElement(elementInfo) {
     if (!elementInfo || typeof elementInfo !== 'object') {
       return false;
@@ -183,6 +202,7 @@
     isAdClassActive,
     isVideoNaturallyEnded,
     shouldArmPlayback,
+    isAutoplayToggleOn,
     isUserTypingElement,
     isScrolledBelowPlayer,
     computeCountdownMs,

@@ -1,7 +1,7 @@
 # OutroHome for YouTube™
 
 **Maintainer:** OutroHome Contributors  
-**Version:** `0.1.0`  
+**Version:** `0.1.1`  
 **Manifest:** Chrome Extension Manifest V3  
 **License:** MIT (with Australian Consumer Law preservation notice)  
 **Chrome Web Store:** `[CHROME_WEB_STORE_URL]` *(configured in Chrome Web Store Developer Dashboard)*  
@@ -60,7 +60,7 @@ python3 scripts/generate_icons.py
 node --check src/defaults.js src/guard-logic.js src/content.js src/popup.js
 node --test tests/guard-logic.test.js
 
-# Run Zero-PII, manifest, CSP, PNG, Git-history, and URL-allowlist audit + build dist/outrohome-0.1.0.zip & dist/SHA256SUMS.txt
+# Run Zero-PII, manifest, CSP, PNG, Git-history, and URL-allowlist audit + build dist/outrohome-0.1.1.zip & dist/SHA256SUMS.txt
 python3 scripts/package.py
 
 # (macOS only) Regenerate 24-bit RGB Chrome Web Store graphics outside the release archive

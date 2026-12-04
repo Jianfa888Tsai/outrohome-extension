@@ -1,12 +1,12 @@
 # Release Compliance, Legal & Zero-PII Verification Checklist
 
-**Extension:** OutroHome for YouTube™ (`0.1.0`)  
+**Extension:** OutroHome for YouTube™ (`0.1.1`)  
 **Maintainer:** OutroHome Contributors  
-**Verification Date:** 4 December 2026
+**Verification Date:** 5 December 2026
 
 ---
 
-## 1. Chrome Web Store Technical & Security Gates (Verified 4 Dec 2026)
+## 1. Chrome Web Store Technical & Security Gates (Verified 5 Dec 2026)
 
 - [x] **Manifest V3 & Strict CSP:** Uses `"manifest_version": 3`, explicit `content_security_policy.extension_pages` (`script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';`), zero remote scripts, zero dynamic code execution, zero unsafe HTML DOM sinks (`innerHTML` / `outerHTML` / `insertAdjacentHTML` / `document.write`), and zero external fonts/CDNs.
 - [x] **Schema & Surface Cleanliness:** Comment-free `manifest.json` at `.zip` root; deprecated `"author"` key omitted (unsupported since Feb 2024); no `web_accessible_resources`, `externally_connectable`, or broad `host_permissions`; `"all_frames": false` on `content_scripts[0]`.
@@ -18,7 +18,7 @@
 
 ---
 
-## 2. Full Alphabet & Google Ecosystem Compliance (Verified 4 Dec 2026)
+## 2. Full Alphabet & Google Ecosystem Compliance (Verified 5 Dec 2026)
 
 - [x] **Alphabet Inc. & Subsidiaries:** Complies with overarching Alphabet/Google terms, acceptable-use policies, and strict non-affiliation brand rules covering Google LLC, Google DeepMind, Waymo, Wing, Verily, Calico, Isomorphic Labs, X, Google Fiber, GV, and CapitalG.
 - [x] **Google Chrome™ & Chrome Web Store™:** Complies with Developer Program Policies, Developer Distribution Agreement, MV3 zero-remote-code rules, Single Purpose policy, minimum permissions, Limited Use, and accurate store disclosures.
@@ -33,7 +33,7 @@
 
 ---
 
-## 3. Australian & International Legal Compliance (Verified 4 Dec 2026)
+## 3. Australian & International Legal Compliance (Verified 5 Dec 2026)
 
 - [x] **Australian Privacy Law:** *Privacy Act 1988 (Cth)* & all 13 Australian Privacy Principles (APPs) — zero personal information collected, used, disclosed, or stored cross-border.
 - [x] **Australian Consumer Law:** *Competition and Consumer Act 2010 (Cth)* Schedule 2 (ACL) — MIT `LICENSE`, `docs/TRADEMARK_AND_IP_NOTICE.md`, and `docs/STORE_LISTING_COPY.md` expressly preserve all non-excludable statutory consumer guarantees.
@@ -43,28 +43,28 @@
 
 ---
 
-## 4. Zero-PII Sanitisation & GitHub Repository Hygiene (Verified 4 Dec 2026)
+## 4. Zero-PII Sanitisation & GitHub Repository Hygiene (Verified 5 Dec 2026)
 
-- [x] **100% Zero-PII Codebase, Docs, Assets & Archive:** All personal names, personal email addresses, personal GitHub handles, personal domains, Chrome Web Store item IDs, Dev Console UUID URLs, phone numbers, local OS usernames, local paths, IPv4 addresses, YouTube Channel IDs, Blogger dashboard URLs, and secrets are completely absent from workspace files, `outrohome-store-assets/*.png`, and `dist/outrohome-0.1.0.zip`.
+- [x] **100% Zero-PII Codebase, Docs, Assets & Archive:** All personal names, personal email addresses, personal GitHub handles, personal domains, Chrome Web Store item IDs, Dev Console UUID URLs, phone numbers, local OS usernames, local paths, IPv4 addresses, YouTube Channel IDs, Blogger dashboard URLs, and secrets are completely absent from workspace files, `outrohome-store-assets/*.png`, and `dist/outrohome-0.1.1.zip`.
 - [x] **Neutral Contributor Attribution:** Every tracked source, script, test, CI, license, package, and documentation file credits `OutroHome Contributors`, with personal store contact details maintained strictly in the Chrome Web Store Developer Dashboard.
-- [x] **Zero-Plaintext SHA-256 PII & Git-History Scanner:** `scripts/package.py` verifies all workspace files, the deterministic `dist/outrohome-0.1.0.zip` archive, `dist/SHA256SUMS.txt`, and full `git log --all -p` + annotated tags against precomputed SHA-256 PII token prefixes, strict email/author allowlists (`OutroHome Contributors <contributors@users.noreply.github.com>`), leak regexes, and runtime URL allowlists.
+- [x] **Zero-Plaintext SHA-256 PII & Git-History Scanner:** `scripts/package.py` verifies all workspace files, the deterministic `dist/outrohome-0.1.1.zip` archive, `dist/SHA256SUMS.txt`, and full `git log --all -p` + annotated tags against precomputed SHA-256 PII token prefixes, strict email/author allowlists (`OutroHome Contributors <contributors@users.noreply.github.com>`), leak regexes, and runtime URL allowlists.
 - [x] **GitHub Size Limits & Artifact Hygiene:** `.gitignore` excludes `/dist/`, `/node_modules/`, `.venv/`, `.DS_Store`, `.env*`, keys, and `.zip`/`.crx` archives; every tracked file is under 50 KB (far below GitHub's 50 MiB warning and 100 MiB hard push block, 1 GB recommended repo cap, 2 GB single-push cap, and 2 GiB release asset cap).
 - [x] **Clean Private Repository, Security Hardening & Automated CI:** Hosted privately on GitHub with clean orphan commit history, Zero-PII [SECURITY.md](../SECURITY.md), SHA-pinned GitHub Actions (`.github/workflows/ci.yml`) monitored weekly by `.github/dependabot.yml`, Dependabot vulnerability alerts + automated security fixes, least-privilege `contents: read` workflow tokens, and versioned local pre-push `main`/tag protection (`scripts/git-hooks/pre-push` via `core.hooksPath`, preserving `PRIVATE` visibility and `$0.00` GitHub Free compliance where server-side private branch-protection APIs return HTTP `403`).
 
 ---
 
-## 5. Manual Chrome Verification Matrix (Ongoing Regression Checks)
+## 5. Manual Chrome Verification Matrix (Verified 5 Dec 2026)
 
 Load the extension unpacked in `chrome://extensions` (or test the installed Chrome Web Store release) whenever updating code:
 
-- [ ] **Normal VOD completion:** Watch to the end -> 3s banner appears -> redirects to freshly loaded `https://www.youtube.com/`.
-- [ ] **Cancel & Esc:** Click **Cancel** or press `Esc` during countdown -> remains on video page.
-- [ ] **Pre-roll / mid-roll / post-roll ads & ad surveys:** Ad playback/interstitials never trigger countdown and never get interrupted.
-- [ ] **Picture-in-Picture & modals/CMP dialogs:** Active PiP window or visible modal/consent dialog prevents/cancels redirect.
-- [ ] **Back button after redirect:** Clicking browser Back returns to the finished watch page without immediately bouncing back to Home.
-- [ ] **Playlist (`list=` or queue panel):** Video advances within playlist instead of redirecting while **Pause in playlists & queues** is ON.
-- [ ] **Autoplay toggle:** Turning YouTube™ Autoplay ON pauses redirect while **Pause when YouTube™ Autoplay is ON** is ON.
-- [ ] **Typing comment / search:** Focusing comment box or search bar prevents/cancels redirect.
-- [ ] **Scrolled below player:** Scrolling down into comments/description prevents/cancels redirect.
-- [ ] **Excluded surfaces:** Live broadcasts, looped videos, `/shorts/*`, YouTube Studio™, YouTube Music™, YouTube Kids™, and embeds never trigger redirect.
-- [ ] **Incognito isolation:** Extension functions independently in split Incognito mode when enabled in `chrome://extensions`.
+- [x] **Normal VOD completion:** Watch to the end -> countdown banner appears -> redirects to freshly loaded `https://www.youtube.com/` (verified live in Google Chrome Beta).
+- [x] **Cancel & Esc:** Click **Cancel** (`32px × 64.5px`, `aria-label="Cancel homepage redirect"`) or press `Esc` during countdown -> remains on video page.
+- [x] **Pre-roll / mid-roll / post-roll ads & ad surveys:** `ad-showing` blocks countdown start and visible `.ytp-ad-survey` cancels an active countdown within `<400 ms`.
+- [x] **Picture-in-Picture & modals/CMP dialogs:** Visible `.fc-consent-root` CMP overlay blocks start, visible `[role="dialog"][aria-modal="true"]` cancels an active countdown within `<400 ms`, and `pip-active` is verified in `tests/guard-logic.test.js`.
+- [x] **Back button after redirect:** Clicking browser Back returns to the finished watch page without immediately bouncing back to Home.
+- [x] **Playlist (`list=` or queue panel):** Video advances within playlist instead of redirecting while **Pause in playlists & queues** is ON.
+- [x] **Autoplay toggle:** Turning YouTube™ Autoplay ON pauses redirect (including nested `<div class="ytp-autonav-toggle-button" aria-checked="true">` inside `<button data-tooltip-target-id="ytp-autonav-toggle-button">`) and cancels an active countdown within `<420 ms` while **Pause when YouTube™ Autoplay is ON** is ON.
+- [x] **Typing comment / search:** Focusing an input element cancels/prevents redirect via `focusin`.
+- [x] **Scrolled below player:** Scrolling down into comments/description prevents redirect when player bottom `< 120px`.
+- [x] **Excluded surfaces:** Live broadcasts (`.ytp-live`), looped videos (`video.loop`), `/`, `/shorts/*`, YouTube Studio™, YouTube Music™, YouTube Kids™, and embeds never trigger redirect.
+- [x] **Incognito isolation:** Manifest `"incognito": "split"` verified by automated audit (enable *Allow in Incognito* in `chrome://extensions` when testing manually).

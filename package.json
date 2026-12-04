@@ -1,6 +1,6 @@
 {
   "name": "outrohome-extension",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "OutroHome for YouTube™ — local test and packaging workspace (excluded from release archive).",
   "author": "OutroHome Contributors",
